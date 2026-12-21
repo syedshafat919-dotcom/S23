@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday wish for Mowry</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d001a;color:#fff;font-family:Poppins,Arial;text-align:center;overflow-x:hidden}
+.page{display:none;min-height:100vh;padding:22px;position:relative}
+.active{display:block;animation:pageIn 1.2s}
+@keyframes pageIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fall{from{transform:translateY(-30px);opacity:0}to{transform:translateY(105vh);opacity:1}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes flame{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.25) rotate(3deg)}}
+@keyframes churiIn{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes shine{0%,100%{filter:drop-shadow(0 0 8px #ffb6d9)}50%{filter:drop-shadow(0 0 28px #ff4d94)}}
+@keyframes balloonUp{from{transform:translateY(20vh)}to{transform:translateY(-115vh)}}
+.chat{background:linear-gradient(#4b0082,#2a004d);text-align:left}
+.chat h2{text-align:center;margin-top:55px;font-family:'Great Vibes',cursive;font-size:42px;font-weight:normal}
+.msg{background:#111;display:inline-block;padding:11px 15px;border-radius:18px;margin:6px 0;font-size:18px;opacity:0;animation:up 1.2s forwards}
+.d1{animation-delay:1s}.d2{animation-delay:2.5s}.d3{animation-delay:4s}.d4{animation-delay:5.5s}
+button{background:#ff9ec7;color:#40002a;border:0;padding:15px 42px;border-radius:30px;font-size:19px;font-weight:bold;margin:22px 0;opacity:0;animation:up 1.2s forwards;position:relative;z-index:5;font-family:Poppins;box-shadow:0 0 25px rgba(255,126,182,.7)}
+.big{margin-top:34vh;animation:up 1.6s}.big i{color:#ffb6d9;font-family:'Great Vibes',cursive;font-size:44px}.big h1{font-family:'Dancing Script',cursive;font-size:44px}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.snow span{position:absolute;top:-30px;animation:fall linear infinite}
+.envWrap{margin-top:24vh;perspective:900px}
+.env{width:330px;max-width:92vw;height:215px;margin:auto;position:relative;cursor:pointer;animation:up 1.6s}
+.envBody{position:absolute;inset:0;background:linear-gradient(160deg,#fff0f5,#ffd6e7);border-radius:12px}
+.flap{position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(#ffe4ef,#ffc2da);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1.6s;z-index:3}
+.env.open .flap{transform:rotateX(180deg)}
+.seal{width:64px;height:64px;background:#e91e63;border-radius:50%;position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:4;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-family:'Great Vibes',cursive;transition:1s}
+.env.open .seal{transform:translate(-50%,-50%) scale(1.6) rotate(25deg);opacity:0}
+.envName{position:absolute;left:0;right:0;top:62%;color:#6b1039;font-family:'Great Vibes',cursive;font-size:36px;z-index:2}
+.hand{font-family:'Dancing Script',cursive;font-size:28px;margin-top:28px;opacity:0;animation:up 1.2s 2s forwards}
+.letter{background:linear-gradient(160deg,#fff5f8,#ffe0ec,#ffd1e3);color:#6b1039;text-align:left;padding:26px;border-radius:18px;line-height:1.5;margin-top:35px;animation:up 1.6s;box-shadow:0 0 35px rgba(255,126,182,.55);border:2px solid #ffb6d9;min-height:430px}
+.letter p{font-family:'Dancing Script',cursive;font-size:25px;margin:13px 0;min-height:36px}
+.letter p:first-child{font-family:'Great Vibes',cursive;font-size:38px;color:#c2185b}
+.gift{font-size:150px;margin-top:24vh;cursor:pointer;animation:bounce 1.6s infinite;filter:drop-shadow(0 0 30px #ff7eb6);transition:1.2s}
+.gift.open{transform:scale(1.5) rotate(-12deg);opacity:0}
+#churiBox{display:none;margin-top:10vh}
+.churis{position:relative;width:300px;height:300px;margin:auto;animation:churiIn 1.8s forwards,shine 2s infinite}
+.churi{position:absolute;left:50%;top:50%;border-radius:50%;background:transparent;transform:translate(-50%,-50%)}
+.churi:before{content:"";position:absolute;inset:-7px;border-radius:50%;border:7px dotted #fff0f6}
+.c1{width:270px;height:270px;border:16px solid #ff4d94}
+.c2{width:232px;height:232px;border:14px solid #ffb6d9}
+.c3{width:198px;height:198px;border:14px solid #e91e63}
+.c4{width:164px;height:164px;border:12px solid #ffc2da}
+.c5{width:132px;height:132px;border:12px solid #ff8fb8}
+.sparkle{position:absolute;font-size:30px;animation:shine 1.4s infinite}
+.churiText{font-family:'Great Vibes',cursive;font-size:42px;margin-top:38px;color:#ffb6d9;opacity:0;animation:up 1.4s 1s forwards}
+.cake{font-size:170px;margin-top:14vh;cursor:pointer;animation:bounce 2s infinite;filter:drop-shadow(0 0 35px #ffb6d9);position:relative;z-index:2}
+.candles{font-size:44px;letter-spacing:12px;margin-top:8vh;position:relative;z-index:2}
+.candles span{display:inline-block;animation:flame .7s infinite}
+.candles.out span{opacity:.25;animation:none}
+.balloon{position:absolute;bottom:-80px;font-size:58px;z-index:1;animation:balloonUp 6s linear forwards}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.center{position:relative;z-index:2;margin-top:60vh;font-family:'Dancing Script',cursive;font-size:26px}
+.burst{position:absolute;left:50%;top:38%;font-size:34px;z-index:3;transition:2.2s}
+#finalText{display:none;position:relative;z-index:2;margin-top:68vh}
+.name{font-family:'Great Vibes',cursive;font-size:52px;opacity:0;animation:up 1.6s forwards}
+.sub{font-family:'Dancing Script',cursive;font-size:27px;opacity:0;animation:up 1.6s 2s forwards}
+.share{width:88vw;opacity:0;animation:up 1.4s 3.5s forwards}
+</style>
+</head>
+<body>
+
+<div id="p1" class="page chat active">
+<h2>Birthday wish for Mowry ❤️</h2>
+<div style="margin-top:28vh">
+<div class="msg d1">Heyy Mowry ❤️</div><br>
+<div class="msg d2">Happy Birthday 🎂</div><br>
+<div class="msg d3">I have a gift for you 😍</div><br>
+<button class="d4" onclick="go(2)">Open 🎁</button>
+</div></div>
+
+<div id="p2" class="page">
+<div class="big"><i>Mowry,</i><h1>it's your day,<br>birthday girl 🎂</h1></div>
+<button style="animation-delay:2.5s" onclick="go(3)">Tap</button>
+</div>
+
+<div id="p3" class="page">
+<div class="snow" id="snow"></div>
+<div class="envWrap"><div class="env" id="env" onclick="openEnv()">
+<div class="envBody"></div><div class="flap"></div>
+<div class="seal">M</div><div class="envName">Mowry</div>
+</div></div>
+<div class="hand" id="openText">open it, Mowry</div>
+</div>
+
+<div id="p4" class="page">
+<div class="snow" id="snow2"></div>
+<div class="letter" id="letter">
+<p data-t="Happy birthday, Mowry 🎂✨"></p>
+<p data-t="Today is your special day 🥺"></p>
+<p data-t="May your life be full of happiness, laughter, good health and lots of cake 🎂💫"></p>
+<p data-t="Keep smiling, keep shining, and may all your wishes come true 🌟❤️"></p>
+<p data-t="Happy Birthday, Mowry. Today is all about you 🎂❤️"></p>
+<p data-t="Now look up. I put you in the stars 🌌"></p>
+</div>
+<button id="letterBtn" style="display:none;width:100%" onclick="go(5)">open my birthday gift 🎁</button>
+</div>
+
+<div id="p5" class="page">
+<div class="snow" id="snow3"></div>
+<div id="giftBox">
+<div class="gift" id="gift" onclick="openGift()">🎁</div>
+<div class="hand" style="animation-delay:1s">tap the gift, Mowry</div>
+</div>
+<div id="churiBox">
+<div class="churis">
+<div class="churi c1"></div><div class="churi c2"></div><div class="churi c3"></div><div class="churi c4"></div><div class="churi c5"></div>
+<span class="sparkle" style="left:0;top:20px">✨</span>
+<span class="sparkle" style="right:0;top:45px">✨</span>
+<span class="sparkle" style="left:25px;bottom:15px">💎</span>
+<span class="sparkle" style="right:25px;bottom:35px">💎</span>
+</div>
+<div class="churiText">Kashmiri churi for Mowry ✨</div>
+<button style="animation-delay:2.5s" onclick="go(6)">Tap 🎂</button>
+</div>
+</div>
+
+<div id="p6" class="page">
+<div class="snow" id="snow4"></div>
+<div id="balloonBox"></div>
+<div class="candles" id="candles"><span>🕯️</span><span>🕯️</span><span>🕯️</span></div>
+<div class="cake" onclick="blowCake()">🎂</div>
+<div class="hand" style="animation-delay:1s" id="cakeText">make a wish, then tap the cake</div>
+<button id="cakeBtn" style="display:none" onclick="go(7);galaxy()">Tap 🌌</button>
+</div>
+
+<div id="p7" class="page">
+<canvas id="c"></canvas>
+<div id="burstBox"></div>
+<div class="center" id="spinBox" style="display:none">
+<div>spin the galaxy</div>
+<button style="animation-delay:.5s" onclick="spin()">Tap!</button>
+</div>
+<div id="finalText">
+<div class="name">Mowry</div>
+<div class="sub">Happy Birthday, Mowry ❤️</div>
+<button class="share" onclick="shareIt()">Share</button>
+</div>
+</div>
+
+<script>
+function go(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p'+n).classList.add('active');window.scrollTo(0,0)}
+function makeSnow(id){let b=document.getElementById(id);for(let i=0;i<35;i++){let s=document.createElement('span');s.textContent=Math.random()>.5?'❄':'✦';s.style.left=Math.random()*100+'%';s.style.fontSize=(10+Math.random()*14)+'px';s.style.animationDuration=(5+Math.random()*6)+'s';s.style.animationDelay=(Math.random()*5)+'s';b.appendChild(s)}}
+['snow','snow2','snow3','snow4'].forEach(makeSnow);
+let opened=false;
+function openEnv(){if(opened)return;opened=true;document.getElementById('env').classList.add('open');document.getElementById('openText').textContent='opening...';setTimeout(()=>{go(4);typeLetter()},2600)}
+function typeLetter(){
+let ps=[...document.querySelectorAll('#letter p')],pi=0;
+function nextP(){
+if(pi>=ps.length){let b=document.getElementById('letterBtn');b.style.display='block';b.style.animationDelay='0s';return}
+let p=ps[pi],t=[...p.dataset.t],i=0;
+let iv=setInterval(()=>{p.textContent+=t[i++];if(i>=t.length){clearInterval(iv);pi++;setTimeout(nextP,450)}},42);
+}
+nextP();
+}
+let giftOpened=false;
+function openGift(){if(giftOpened)return;giftOpened=true;document.getElementById('gift').classList.add('open');setTimeout(()=>{document.getElementById('giftBox').style.display='none';document.getElementById('churiBox').style.display='block'},1300)}
+let cakeDone=false;
+function blowCake(){
+if(cakeDone)return;cakeDone=true;
+document.getElementById('candles').classList.add('out');
+document.getElementById('cakeText').textContent='Happy Birthday, Mowry 🎉';
+let box=document.getElementById('balloonBox');
+for(let i=0;i<22;i++){
+let b=document.createElement('div');b.className='balloon';b.textContent='🎈';
+b.style.left=(Math.random()*88)+'%';b.style.fontSize=(42+Math.random()*34)+'px';
+b.style.animationDelay=(Math.random()*1.6)+'s';b.style.animationDuration=(4.5+Math.random()*3)+'s';
+box.appendChild(b);
+}
+let btn=document.getElementById('cakeBtn');btn.style.display='inline-block';btn.style.animationDelay='2s';
+}
+function shareIt(){if(navigator.share)navigator.share({title:'Birthday wish for Mowry',url:location.href});else alert(location.href)}
+let pts=[],mode='galaxy',speed=.004,cv,x,W,H,imgPts=[];
+let files=["file_000000002e9872099ef926cf9d93fe98.png","file_0000000002e9872099ef926cf9d93fe98.png","photo.jpg","photo.png"],fi=0;
+function loadPic(){
+let im=new Image();
+im.onload=function(){
+let ow=210,oh=Math.round(210*im.height/im.width);
+let oc=document.createElement('canvas');oc.width=ow;oc.height=oh;
+let ox=oc.getContext('2d');ox.drawImage(im,0,0,ow,oh);
+let d=ox.getImageData(0,0,ow,oh).data,scale=Math.min(W*.94/ow,H*.56/oh);
+for(let yy=0;yy<oh;yy+=2)for(let xx=0;xx<ow;xx+=2){
+let i=(yy*ow+xx)*4;
+imgPts.push({x:W/2+(xx-ow/2)*scale,y:H*.36+(yy-oh/2)*scale,r:d[i],g:d[i+1],b:d[i+2]});
+}
+imgPts.sort(()=>Math.random()-.5);
+};
+im.onerror=function(){if(fi<files.length-1){fi++;loadPic()}};
+im.src=files[fi];
+}
+function galaxy(){
+cv=document.getElementById('c');x=cv.getContext('2d');W=cv.width=innerWidth;H=cv.height=innerHeight;
+loadPic();burst();
+for(let i=0;i<11000;i++){
+let arm=i%3,r=Math.pow(Math.random(),.65)*Math.min(W,H)*.46;
+let a=arm*2.09+r*.022+(Math.random()-.5)*.35;
+pts.push({r:r,a:a,s:Math.random()*1.3+.5,tx:W/2,ty:H*.36});
+}
+setTimeout(()=>document.getElementById('spinBox').style.display='block',4000);
+(function draw(){
+x.fillStyle=mode=='pic'?'rgba(13,0,26,.55)':'rgba(13,0,26,.32)';x.fillRect(0,0,W,H);
+pts.forEach((p,i)=>{
+let px,py;
+if(mode=='pic'&&imgPts.length){
+let t=imgPts[i%imgPts.length];
+p.tx+=(t.x-p.tx)*.045;p.ty+=(t.y-p.ty)*.045;px=p.tx;py=p.ty;
+x.fillStyle='rgb('+Math.min(255,t.r+45)+','+Math.min(255,t.g+25)+','+Math.min(255,t.b+55)+')';
+}else{
+p.a+=speed;px=W/2+Math.cos(p.a)*p.r;py=H*.38+Math.sin(p.a)*p.r*.42;
+p.tx=px;p.ty=py;
+x.fillStyle=p.r<45?'#ffffff':(Math.random()>.35?'#ffb6d9':'#ff7eb6');
+}
+x.beginPath();x.arc(px,py,p.s,0,6.28);x.fill();
+});
+requestAnimationFrame(draw)})();
+}
+function burst(){let box=document.getElementById('burstBox');for(let i=0;i<18;i++){let e=document.createElement('div');e.className='burst';e.textContent=i%2?'🎂':'🎉';box.appendChild(e);setTimeout(()=>{e.style.transform='translate('+((Math.random()-.5)*320)+'px,'+((Math.random()-.5)*320)+'px) rotate(180deg)';e.style.opacity=0},50)}}
+function spin(){document.getElementById('spinBox').style.display='none';speed=.04;setTimeout(()=>{mode='pic';document.getElementById('finalText').style.display='block'},3500)}
+</script>
+</body>
+</html>
